@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
+import { log } from '../../../shared/log';
 
 export function FunTranslationsClientFactory(): AxiosInstance {
     const client = axios.create({
@@ -7,7 +8,7 @@ export function FunTranslationsClientFactory(): AxiosInstance {
     });
 
     client.interceptors.request.use((req) => {
-        console.log({
+        log.debug({
             msg: 'FunTranslations request',
             requestMethod: req.method,
             requestUrl: req.url,
@@ -18,7 +19,7 @@ export function FunTranslationsClientFactory(): AxiosInstance {
 
     client.interceptors.response.use(
         (res) => {
-            console.log({
+            log.debug({
                 msg: 'FunTranslations response',
                 requestMethod: res.config.method,
                 requestUrl: res.config.url,
@@ -28,7 +29,7 @@ export function FunTranslationsClientFactory(): AxiosInstance {
             return res;
         },
         (err) => {
-            console.warn({
+            log.warn({
                 msg: 'FunTranslations error',
                 requestMethod: err.config?.method,
                 requestUrl: err.config?.url,

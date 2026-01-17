@@ -4,6 +4,7 @@ import { InternalServerError } from '../../errors/InternalServerError';
 import { IPokemon, IPokemonProvider, ITranslator, TranslationMode } from '../../shared/types';
 import { ICacheService } from '../cache/types';
 import { IPokemonService } from './types';
+import { log } from '../../shared/log';
 
 export class PokemonService implements IPokemonService {
     private readonly CACHE_TTL = 3_600_000; // 1 hour
@@ -23,12 +24,8 @@ export class PokemonService implements IPokemonService {
                     throw new NotFoundError(`Pokemon not found — ${name}`);
                 }
 
-                console.error({
-                    msg: 'Failed to get pokemon',
-                    err,
-                    pokemonName: name,
-                });
-    
+                log.error({ msg: 'Failed to get pokemon', err, pokemonName: name });
+
                 throw new InternalServerError();
             });
         };
@@ -57,11 +54,7 @@ export class PokemonService implements IPokemonService {
         try {
             return await this.translator.translate(text, mode); 
         } catch (err) {
-            console.warn({
-                msg: 'Failed to translate description',
-                err,
-                mode,
-            });
+            log.warn({ msg: 'Failed to translate description', err, text, translationMode: mode });
         }
 
         return text;

@@ -1,4 +1,5 @@
 import { ICacheService, ICacheEntry } from './types';
+import { log } from '../../shared/log';
 
 export class CacheService implements ICacheService {
     private readonly cache: Record<string, ICacheEntry<unknown>>;
@@ -16,7 +17,7 @@ export class CacheService implements ICacheService {
 
         if (entry) {
             if (entry.ttl === undefined || Date.now() < entry.timestamp + entry.ttl) {
-                console.log({ msg: 'Cache hit', key });
+                log.debug({ msg: 'Cache hit', key });
 
                 return entry.value;
             }
@@ -24,7 +25,7 @@ export class CacheService implements ICacheService {
             delete this.cache[key];
         }
 
-        console.log({ msg: 'Cache miss', key });
+        log.debug({ msg: 'Cache miss', key });
 
         if (supplier) {
             if (key in this.promises) {

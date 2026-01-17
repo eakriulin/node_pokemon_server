@@ -7,6 +7,7 @@ import { PokeAPIService } from './services/apis/pokeapi/PokeAPIService';
 import { FunTranslationsService } from './services/apis/funtranslations/FunTranslationsService';
 import { FunTranslationsClientFactory } from './services/apis/funtranslations/FunTranslationsClients';
 import { CacheService } from './services/cache/CacheService';
+import { log } from './shared/log';
 
 if (require.main === module) {
     const pokeAPIService = new PokeAPIService(PokeAPIClientFactory());
@@ -27,6 +28,6 @@ if (require.main === module) {
     const PORT = process.env.PORT || 3000;
 
     app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
+        log.info({ msg: `Server is running on port ${PORT}` });
     });
 }
