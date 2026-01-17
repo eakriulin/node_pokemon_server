@@ -17,6 +17,7 @@ export class CacheService implements ICacheService {
         if (entry) {
             if (entry.ttl === undefined || Date.now() < entry.timestamp + entry.ttl) {
                 console.log({ msg: 'Cache hit', key });
+
                 return entry.value;
             }
 

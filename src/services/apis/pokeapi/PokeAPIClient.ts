@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
+import { log } from '../../../shared/logger';
 
 export function PokeAPIClientFactory(): AxiosInstance {
     const client = axios.create({
@@ -7,33 +8,19 @@ export function PokeAPIClientFactory(): AxiosInstance {
     });
 
     client.interceptors.request.use((req) => {
-        console.log({
-            msg: `PokeAPI request ${req.method} ${req.url}`,
-            requestMethod: req.method,
-            requestUrl: req.url,
-        });
+        log.debug({ msg: 'PokeAPI request', requestMethod: req.method, requestUrl: req.url });
 
         return req;
     });
 
     client.interceptors.response.use(
         (res) => {
-            console.log({
-                msg: 'PokeAPI response',
-                requestMethod: res.config.method,
-                requestUrl: res.config.url,
-                responseStatus: res.status,
-            });
+            log.debug({ msg: 'PokeAPI response', requestMethod: res.config.method, requestUrl: res.config.url, responseStatus: res.status });
 
             return res;
         },
         (err) => {
-            console.log({
-                msg: 'PokeAPI error',
-                requestMethod: err.config?.method,
-                requestUrl: err.config?.url,
-                responseStatus: err.response?.status,
-            });
+            log.warn({ msg: 'PokeAPI error', requestMethod: err.config?.method, requestUrl: err.config?.url, responseStatus: err.response?.status });
 
             return Promise.reject(err);
         },

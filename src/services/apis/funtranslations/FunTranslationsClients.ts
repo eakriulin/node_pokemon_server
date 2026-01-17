@@ -8,7 +8,7 @@ export function FunTranslationsClientFactory(): AxiosInstance {
 
     client.interceptors.request.use((req) => {
         console.log({
-            msg: `FunTranslations request ${req.method} ${req.url}`,
+            msg: 'FunTranslations request',
             requestMethod: req.method,
             requestUrl: req.url,
         });
@@ -28,7 +28,7 @@ export function FunTranslationsClientFactory(): AxiosInstance {
             return res;
         },
         (err) => {
-            console.log({
+            console.warn({
                 msg: 'FunTranslations error',
                 requestMethod: err.config?.method,
                 requestUrl: err.config?.url,

@@ -1,3 +1,6 @@
+import { HttpStatusCode } from 'axios';
+import { NotFoundError } from '../../errors/NotFoundError';
+import { InternalServerError } from '../../errors/InternalServerError';
 import { IPokemon, IPokemonProvider, ITranslator, TranslationMode } from '../../shared/types';
 import { ICacheService } from '../cache/types';
 import { IPokemonService } from './types';
@@ -11,23 +14,40 @@ export class PokemonService implements IPokemonService {
         private readonly cacheService: ICacheService,
     ) {}
 
-    public async get(name: string): Promise<IPokemon> {
+    public async getPokemon(name: string): Promise<IPokemon> {
         const key = `pokemon:${name}`;
-        const supplier = async () => this.pokemonProvider.getPokemon(name);
+        
+        const supplier = async () => {
+            return await this.pokemonProvider.getPokemon(name).catch((err) => {
+                if (err.response?.status === HttpStatusCode.NotFound) {
+                    throw new NotFoundError(`Pokemon not found — ${name}`);
+                }
+
+                console.error({
+                    msg: 'Failed to get pokemon',
+                    err,
+                    pokemonName: name,
+                });
+    
+                throw new InternalServerError();
+            });
+        };
 
         return this.cacheService.get(key, supplier, this.CACHE_TTL);
     }
 
-    public async getTranslated(name: string): Promise<IPokemon> {
+    public async getTranslatedPokemon(name: string): Promise<IPokemon> {
         const key = `pokemon:translated:${name}`;
 
         const supplier = async () => {
-            const pokemon = await this.get(name);
+            const pokemon = await this.getPokemon(name);
 
             const mode = this.getTranslationMode(pokemon);
-            pokemon.description = await this.safeTranslate(pokemon.description, mode);
 
-            return pokemon;
+            return {
+                ...pokemon,
+                description: await this.safeTranslate(pokemon.description, mode),
+            };
         };
 
         return this.cacheService.get(key, supplier, this.CACHE_TTL);
@@ -37,7 +57,11 @@ export class PokemonService implements IPokemonService {
         try {
             return await this.translator.translate(text, mode); 
         } catch (err) {
-            console.log({msg: 'Failed to translate description', err})
+            console.warn({
+                msg: 'Failed to translate description',
+                err,
+                mode,
+            });
         }
 
         return text;

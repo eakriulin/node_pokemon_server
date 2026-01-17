@@ -11,10 +11,9 @@ export class PokeAPIService extends APIService implements IPokemonProvider {
     }
 
     public async getPokemon(name: string): Promise<IPokemon> {
-        const { data } = await this.withRetry<AxiosResponse<IGetPokemonSpeciesResponse>>(() => this.client.get(`/pokemon-species/${name}`)).catch((err) => {
-            console.log({err});
-            throw new Error('Failed to get pokemon');
-        });
+        const { data } = await this.withRetry<AxiosResponse<IGetPokemonSpeciesResponse>>(
+            () => this.client.get(`/pokemon-species/${name}`),
+        );
 
         return this.mapPokemonSpeciesResponse(name, data);
     }

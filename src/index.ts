@@ -1,4 +1,5 @@
 import express, { Router } from 'express';
+import { errorHandler } from './middlewares/errorHandler';
 import { PokemonController } from './controllers/PokemonController';
 import { PokemonService } from './services/pokemon/PokemonService';
 import { PokeAPIClientFactory } from './services/apis/pokeapi/PokeAPIClient';
@@ -20,6 +21,8 @@ if (require.main === module) {
     app.use(express.json());
 
     app.use(pokemonController.path, pokemonController.router);
+
+    app.use(errorHandler);
 
     const PORT = process.env.PORT || 3000;
 

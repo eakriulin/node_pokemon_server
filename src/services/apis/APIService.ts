@@ -18,9 +18,9 @@ export abstract class APIService {
     }
 
     protected checkErrorIsTransient(err: any): boolean {
-        // 5xx server errors, 429 rate limits
+        // 5xx server errors
         if (err.response?.status) {
-            return err.response.status >= 500 || err.response.status === 429;
+            return err.response.status >= 500;
         }
 
         // Network-level errors

@@ -11,7 +11,7 @@ export class PokemonController {
         this.router.get('/translated/:name', async (req: Request, res: Response, next: NextFunction) => {
             try {
                 const { name } = req.params; 
-                res.json(await this.pokemonService.getTranslated(name as string));
+                res.json(await this.pokemonService.getTranslatedPokemon(name as string));
             } catch (err) {
                 next(err);
             }
@@ -20,7 +20,7 @@ export class PokemonController {
         this.router.get('/:name', async (req: Request, res: Response, next: NextFunction) => {
             try {
                 const { name } = req.params;
-                res.json(await this.pokemonService.get(name as string));
+                res.json(await this.pokemonService.getPokemon(name as string));
             } catch (err) {
                 next(err);
             }

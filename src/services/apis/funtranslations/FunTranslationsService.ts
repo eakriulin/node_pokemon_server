@@ -9,10 +9,9 @@ export class FunTranslationsService extends APIService implements ITranslator {
     }
 
     public async translate(text: string, mode: TranslationMode): Promise<string> {
-        const {data} = await this.withRetry<AxiosResponse<ITranslateResponse>>(() => this.client.post(`/translate/${mode}`, {text})).catch((err) => {
-            console.log({err});
-            throw new Error('Failed to translate');
-        });
+        const {data} = await this.withRetry<AxiosResponse<ITranslateResponse>>(
+            () => this.client.post(`/translate/${mode}`, { text }),
+        );
 
         return data.contents?.translated || text;
     }
