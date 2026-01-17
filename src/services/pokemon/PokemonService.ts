@@ -1,13 +1,18 @@
-import { IPokemon, IPokemonService } from "./types";
+import { IPokemon, IPokemonProvider } from '../../shared/types';
+import { IPokemonService } from './types';
 
 export class PokemonService implements IPokemonService {
-    constructor() {}
+    constructor(private readonly pokemonProvider: IPokemonProvider) {}
 
     public async get(name: string): Promise<IPokemon> {
-        return {name, description: 'tbd', habitat: 'tbd', isLegendary: true};
+        return this.pokemonProvider.getPokemon(name);
     }
 
     public async getTranslated(name: string): Promise<IPokemon> {
-        return {name, description: 'tbd', habitat: 'tbd', isLegendary: true}
+        const pokemon = await this.get(name);
+
+        // tbd...
+
+        return pokemon;
     }
 }

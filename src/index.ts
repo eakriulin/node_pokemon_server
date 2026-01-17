@@ -1,9 +1,12 @@
 import express, { Router } from 'express';
 import { PokemonController } from './controllers/PokemonController';
 import { PokemonService } from './services/pokemon/PokemonService';
+import { PokeAPIClientFactory } from './services/apis/pokeapi/PokeAPIClient';
+import { PokeAPIService } from './services/apis/pokeapi/PokeAPIService';
 
 if (require.main === module) {
-    const pokemonService = new PokemonService();
+    const pokeAPIService = new PokeAPIService(PokeAPIClientFactory());
+    const pokemonService = new PokemonService(pokeAPIService);
     const pokemonController = new PokemonController(Router(), pokemonService);
 
     const app = express();

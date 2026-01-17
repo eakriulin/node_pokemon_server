@@ -1,9 +1,4 @@
-export interface IPokemon {
-    name: string;
-    description: string;
-    habitat: string;
-    isLegendary: boolean;
-}
+import { IPokemon } from '../../shared/types';
 
 export interface IPokemonService {
     get(name: string): Promise<IPokemon>;
