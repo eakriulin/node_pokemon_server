@@ -3,10 +3,13 @@ import { PokemonController } from './controllers/PokemonController';
 import { PokemonService } from './services/pokemon/PokemonService';
 import { PokeAPIClientFactory } from './services/apis/pokeapi/PokeAPIClient';
 import { PokeAPIService } from './services/apis/pokeapi/PokeAPIService';
+import { FunTranslationsService } from './services/apis/funtranslations/FunTranslationsService';
+import { FunTranslationsClientFactory } from './services/apis/funtranslations/FunTranslationsClients';
 
 if (require.main === module) {
     const pokeAPIService = new PokeAPIService(PokeAPIClientFactory());
-    const pokemonService = new PokemonService(pokeAPIService);
+    const funTranslationsService = new FunTranslationsService(FunTranslationsClientFactory());
+    const pokemonService = new PokemonService(pokeAPIService, funTranslationsService);
     const pokemonController = new PokemonController(Router(), pokemonService);
 
     const app = express();
