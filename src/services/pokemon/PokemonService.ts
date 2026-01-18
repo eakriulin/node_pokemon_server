@@ -16,15 +16,16 @@ export class PokemonService implements IPokemonService {
     ) {}
 
     public async getPokemon(name: string): Promise<IPokemon> {
-        const key = `pokemon:${name}`;
-        
+        const standardizedName = this.standardizeName(name);
+        const key = `pokemon:${standardizedName}`;
+
         const supplier = async () => {
-            return await this.pokemonProvider.getPokemon(name).catch((err) => {
+            return await this.pokemonProvider.getPokemon(standardizedName).catch((err) => {
                 if (err.response?.status === HttpStatusCode.NotFound) {
-                    throw new NotFoundError(`Pokemon not found — ${name}`);
+                    throw new NotFoundError(`Pokemon not found — ${standardizedName}`);
                 }
 
-                log.error({ msg: 'Failed to get pokemon', err, pokemonName: name });
+                log.error({ msg: 'Failed to get pokemon', err, pokemonName: standardizedName });
 
                 throw new InternalServerError();
             });
@@ -34,10 +35,11 @@ export class PokemonService implements IPokemonService {
     }
 
     public async getTranslatedPokemon(name: string): Promise<IPokemon> {
-        const key = `pokemon:translated:${name}`;
+        const standardizedName = this.standardizeName(name);
+        const key = `pokemon:translated:${standardizedName}`;
 
         const supplier = async () => {
-            const pokemon = await this.getPokemon(name);
+            const pokemon = await this.getPokemon(standardizedName);
 
             const mode = this.getTranslationMode(pokemon);
 
@@ -58,6 +60,10 @@ export class PokemonService implements IPokemonService {
         }
 
         return text;
+    }
+
+    private standardizeName(name: string): string {
+        return name.toLowerCase();
     }
 
     private getTranslationMode(pokemon: IPokemon): TranslationMode {

@@ -38,7 +38,7 @@ export class PokemonController {
     }
 
     private validatePokemonName(name: string | string[]): void {
-        if (typeof name !== 'string' || name.length === 0 || name.length > this.NAME_MAX_LENGTH || name === ':name') {
+        if (typeof name !== 'string' || name.length === 0 || name.length > this.NAME_MAX_LENGTH || name === ':name' || name === 'translated') {
             throw new BadRequestError(`Pokemon name should be a string between 1 and ${this.NAME_MAX_LENGTH} characters long`);
         }
         
