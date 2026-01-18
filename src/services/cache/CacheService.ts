@@ -49,11 +49,19 @@ export class CacheService implements ICacheService {
         return null;
     }
 
-    private set<T>(key: string, value: T, ttl?: number): void {
+    public set<T>(key: string, value: T, ttl?: number): void {
         this.cache[key] = {
             value,
             timestamp: Date.now(),
             ttl,
         };
+    }
+
+    public getCacheSize(): number {
+        return Object.keys(this.cache).length;
+    }
+
+    public getPromiseCount(): number {
+        return Object.keys(this.promises).length;
     }
 }

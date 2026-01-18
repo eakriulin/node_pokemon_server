@@ -11,7 +11,6 @@ if (require.main === module) {
     const pokeAPIService = new PokeAPIService(PokeAPIClientFactory());
     const funTranslationsService = new FunTranslationsService(FunTranslationsClientFactory());
     const cacheService = new CacheService();
-
     const pokemonService = new PokemonService(pokeAPIService, funTranslationsService, cacheService);
 
     const app = createApp(pokemonService);
