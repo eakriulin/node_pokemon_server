@@ -1,4 +1,4 @@
-# TrueLayer Coding Assignment
+# Node Pokemon API Server
 
 A Node.js (TypeScript) Pokemon API server with Docker support.
 
