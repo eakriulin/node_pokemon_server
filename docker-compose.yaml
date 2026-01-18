@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  server:
+    container_name: node-pokemon-server
+    image: node-pokemon-server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+  
+  test:
+    container_name: node-pokemon-test
+    image: node-pokemon-test
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+    command: npm test

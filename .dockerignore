@@ -2,10 +2,6 @@
 node_modules
 npm-debug.log*
 
-# Tests
-tests
-jest.config.js
-
 # Git
 .git
 .gitignore

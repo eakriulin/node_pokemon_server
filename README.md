@@ -1,103 +1,92 @@
-# Docker Guide
+# TrueLayer Coding Assignment
 
-This guide explains how to build and run your HTTP server using Docker.
+A Node.js Pokemon API server with Docker support.
 
 ## Prerequisites
 
-Make sure you have Docker installed on your machine:
+- [Docker](https://docs.docker.com/get-docker/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
 
-- **macOS/Windows**: Download Docker Desktop from <https://www.docker.com/products/docker-desktop>
-- **Linux**: Install Docker Engine using your package manager
+## Option 1: Using Docker Compose (Optional)
 
-Verify Docker is installed:
+### Running the Server
+
+Start the server on port 3000:
 
 ```bash
-docker --version
+docker-compose up server
 ```
 
-## Building the Docker Image
+The API will be available at `http://localhost:3000`
 
-Build the Docker image:
+### Running Tests
 
-   ```bash
-   docker build -t node-pokemon-server .
-   ```
+Execute the test suite:
 
-   This command:
+```bash
+docker-compose run --rm test
+```
 
-- `-t node-pokemon-server` tags the image with a name
-- `.` uses the current directory as build context
+### Docker Compose Cleanup
 
-## Running the Container
+Remove containers:
 
-### Run in Background (Detached Mode)
+```bash
+docker-compose down
+```
+
+Remove containers and images:
+
+```bash
+docker-compose down --rmi all
+```
+
+## Option 2: Using Docker Commands
+
+### Build Images
+
+Build the server image:
+
+```bash
+docker build -t node-pokemon-server .
+```
+
+Build the test image:
+
+```bash
+docker build -t node-pokemon-test -f Dockerfile.test .
+```
+
+### Run Server
 
 ```bash
 docker run -d -p 3000:3000 --name node-pokemon-server node-pokemon-server
 ```
 
-### Run with Custom Port
-
-```bash
-docker run -d -p 8080:3000 -e PORT=3000 --name node-pokemon-server node-pokemon-server
-```
-
-This maps host port 8080 to container port 3000.
-
-## Managing Containers
-
-### View Running Containers
-
-```bash
-docker ps
-```
-
-### Stop a Running Container
-
-```bash
-docker stop node-pokemon-server
-```
-
-### Remove a Container
-
-```bash
-docker rm node-pokemon-server
-```
-
-### View Container Logs
-
-```bash
-docker logs node-pokemon-server
-```
-
-### Follow Container Logs in Real-time
+See logs:
 
 ```bash
 docker logs -f node-pokemon-server
 ```
 
-## Testing the Application
-
-Once the container is running, test your API:
+### Run Tests
 
 ```bash
-# Test basic endpoint
-curl http://localhost:3000/pokemon/pikachu
-
-# Test translated endpoint
-curl http://localhost:3000/pokemon/translated/pikachu
+docker run --rm --name node-pokemon-test node-pokemon-test
 ```
 
-## Image Management
+### Docker Commands Cleanup
 
-### List Docker Images
+Stop and remove containers:
 
 ```bash
-docker images
+docker stop node-pokemon-server
+docker rm node-pokemon-server
+docker rm node-pokemon-test
 ```
 
-### Remove an Image
+Remove images:
 
 ```bash
-docker rmi node-pokemon-server
+docker rmi node-pokemon-server node-pokemon-test
 ```
