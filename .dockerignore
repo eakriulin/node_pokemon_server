@@ -1,0 +1,48 @@
+# Node modules (will be installed in container)
+node_modules
+npm-debug.log*
+
+# Tests
+tests
+jest.config.js
+
+# Git
+.git
+.gitignore
+
+# Documentation
+*.md
+README.md
+
+# Environment files (should be handled separately)
+.env*
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage
+
+# TypeScript cache
+*.tsbuildinfo
