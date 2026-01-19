@@ -1,6 +1,8 @@
 import { ICacheService, ICacheEntry } from './types';
 import { log } from '../../shared/log';
 
+// note: For simplicity, cache eviction strategy is not implemented
+// (e.g., removing expired entries, making sure memory limit is not exceeded, etc.)
 export class CacheService implements ICacheService {
     private readonly cache: Record<string, ICacheEntry<unknown>>;
     private readonly promises: Record<string, Promise<unknown>>;
